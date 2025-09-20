@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schooltools - Công cụ Sức khỏe</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10B981',
+                        secondary: '#374151',
+                        light: '#F9FAFB'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .health-card {
+            transition: all 0.3s ease;
+        }
+        .health-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px -5px rgba(16, 185, 129, 0.15);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #10B981;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .result-box {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body class="bg-white text-secondary font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full top-0 z-50">
+        <div class="container mx-auto px极速体育-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="text-2xl font-bold text-primary">Schooltools</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link hover:text-primary transition">Trang chủ</a>
+                    <a href="science.html" class="nav-link hover:text-primary transition">Khoa học</a>
+                    <a href="health.html" class="nav-link text-primary font-semibold">Sức khỏe</a>
+                    <a href="sleep.html" class="nav-link hover:text-primary transition">Giấc ngủ</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-primary">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <div class="px-6 py-4 space极速体育-y-4">
+                <a href="index.html" class="block hover:text-primary transition">Trang chủ</a>
+                <a href="science.html" class="block hover:text-primary transition">Khoa học</a>
+                <a href="health.html" class="block text-primary font-semibold">Sức khỏe</a>
+                <a href="sleep.html" class="block hover:text-primary transition">Giấc ngủ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-24 pb-12 bg-gradient-to-br from-green-50 to-white">
+        <div class="container mx-auto px-6 text-center" data-aos="fade-up">
+            <h1 class="text-3xl md:text-4xl font-bold text-primary mb-4">Tính toán Chỉ số Sức khỏe</h1>
+            <p class="text-lg text-gray-600">Các công cụ tính toán chỉ số sức khỏe quan trọng giúp bạn theo dõi và cải thiện sức khỏe</p>
+        </div>
+    </section>
+
+    <!-- BMI Calculator -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="health-card bg-light rounded-xl p-6 shadow-md" data-aos="fade-up">
+                <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i data-feather="activity" class="mr-2"></i>
+                    Tính chỉ số BMI
+                </h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Chiều cao (cm)</label>
+                        <input type="number" id="bmi-height" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="170">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Cân nặng (kg)</label>
+                        <input type="number" id="bmi-weight" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="65">
+                    </div>
+                </div>
+                <button onclick="calculateBMI()" class="mt-4 bg-primary text-white px-6 py-2 rounded-lg hover:bg-green-600 transition">
+                    Tính BMI
+                </button>
+                <div id="bmi-result" class="result-box hidden">
+                    <h4 class="font-semibold mb-2">Kết quả BMI:</h4>
+                    <p id="bmi-value" class="text-2xl font-bold"></p>
+                    <p id="bmi-category" class="mt-2"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BMR Calculator -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="health-card bg-light rounded-xl p-6 shadow-md" data-aos="fade-up">
+                <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i data-feather="zap" class="mr-2"></i>
+                    Tính BMR (Mifflin-St Jeor)
+                </h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Giới tính</label>
+                        <select id="bmr-gender" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="male">Nam</option>
+                            <option value="female">Nữ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tuổi</label>
+                        <input type="number" id="bmr-age" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="25">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Chiều cao (cm)</label>
+                        <input type="number" id="bmr-height" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="170">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-极速体育-700 mb-2">Cân nặng (kg)</label>
+                        <input type="number" id="bmr-weight" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="65">
+                    </div>
+                </div>
+                <button onclick="calculateBMR()" class="mt-4 bg-primary text-white px-6 py-2 rounded-lg hover:bg-green-600 transition">
+                    Tính BMR
+                </button>
+                <div id="bmr-result" class="result-box hidden">
+                    <h4 class="font-semibold mb-2">Kết quả BMR:</h4>
+                    <p id="bmr-value" class="text-2xl font-bold"></p>
+                    <p class="mt-2">calo/ngày (nghỉ ngơi hoàn toàn)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TDEE Calculator -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="health-card bg-light rounded-xl p-6 shadow-md" data-aos="fade-up">
+                <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i data-feather="trending-up" class="mr-2"></i>
+                    Tính TDEE
+                </h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">BMR (calo/ngày)</label>
+                        <input type="number" id="tdee-bmr" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Nhập BMR hoặc tính từ trên">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Mức độ hoạt động</label>
+                        <select id="tdee-activity" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="1.2">Ít vận động (ít hoặc không tập)</option>
+                            <option value="1.375">Vận động nhẹ (1-3 ngày/tuần)</option>
+                            <option value="1.55">Vận động vừa (3-5 ngày/tuần)</option>
+                            <option value="1.725">Vận động nặng (6-7 ngày/tuần)</option>
+                            <option value="1.9">Rất nặng (vận động viên)</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="calculateTDEE()" class="mt-4 bg-primary text-white px-6 py-2 rounded-lg hover:bg-green-600 transition">
+                    Tính TDEE
+                </button>
+                <div id="tdee-result" class="result-box hidden">
+                    <h4 class="font-semibold mb-2">Kết quả TDEE:</h4>
+                    <p id="tdee-value" class="text-2xl font-bold"></p>
+                    <p class="mt-2">calo/ngày (duy trì cân nặng)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ideal Weight Calculator -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="health-card bg-light rounded-xl p-6 shadow-md" data-aos="fade-up">
+                <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i data-feather="target" class="mr-2"></i>
+                    Tính Cân nặng lý tưởng (J.D. Robinson)
+                </h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Giới tính</label>
+                        <select id="ideal-gender" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="male">Nam</option>
+                            <option value="female">Nữ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Chiều cao (cm)</label>
+                        <input type="number" id="ideal-height" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="170">
+                    </div>
+                </div>
+                <button onclick="calculateIdealWeight()" class="mt-4 bg-primary text-white px-6 py-2 rounded-lg hover:bg-green-600 transition">
+                    Tính cân nặng lý tưởng
+                </button>
+                <div id="ideal-result" class="result-box hidden">
+                    <h4 class="font-semibold mb-2">Cân nặng lý tưởng:</h4>
+                    <p id="ideal-value" class="text-2xl font-bold"></p>
+                    <p class="mt-2">kg (theo công thức J.D. Robinson)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Body Fat Calculator -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="health-card bg-light rounded-xl p-6 shadow-md" data-aos="fade-up">
+                <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i data-feather="bar-chart-2" class="mr-2"></i>
+                    Tính % Mỡ cơ thể (US Navy)
+                </h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Giới tính</label>
+                        <select id="fat-gender" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="male">Nam</option>
+                            <option value="female">Nữ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Chiều cao (cm)</label>
+                        <input type="number" id="fat-height" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="170">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Vòng cổ (cm)</label>
+                        <input type="number" id="fat-neck" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="38">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Vòng eo (cm)</label>
+                        <input type="number" id="fat-waist" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="80">
+                    </div>
+                    <div id="fat-hip-container" class="hidden">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Vòng hông (cm)</label>
+                        <input type="number" id="fat-hip" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="95">
+                    </div>
+                </div>
+                <button onclick="calculateBodyFat()" class="mt-4 bg-primary text-white px-6 py-2 rounded-lg hover:bg-green-600 transition">
+                    Tính % mỡ cơ thể
+                </button>
+                <div id="fat-result" class="result-box hidden">
+                    <h4 class="font-semibold mb-2">Tỷ lệ mỡ cơ thể:</h4>
+                    <p id="fat-value" class="text-2xl font-bold"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 py-8 mt-16">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <p class="text-primary font-semibold mb-4">Schooltools - Tinh gọn cuộc sống của bạn bằng những con số.</p>
+                <div class="flex justify-center space-x-6 mb-4">
+                    <a href="https://www.facebook.com/hai.ut.186" target="_blank" class="text-gray-600 hover:text-primary transition">
+                        <i data-feather="facebook"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@luonggzkl78" target="_blank" class="text-gray-600 hover:text-primary transition">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="https://www.instagram.com/schoolday19" target="_blank" class="text-gray-600 hover:text-primary transition">
+                        <i data-feather="instagram"></i>
+                    </a>
+                </div>
+                <p class="text-sm text-gray-500">© 2025 Schooltools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+        
+        feather.replace();
+        
+        // Mobile menu toggle
+        document.getElementById('menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Show/hide hip input based on gender
+        document.getElementById('fat-gender').addEventListener('change', function() {
+            const hipContainer = document.getElementById('fat-hip-container');
+            if (this.value === 'female') {
+                hipContainer.classList.remove('hidden');
+            } else {
+                hipContainer.classList.add('hidden');
+            }
+        });
+
+        // Health calculation functions
+        function calculateBMI() {
+            const height = parseFloat(document.getElementById('bmi-height').value) / 100; // convert to meters
+            const weight = parseFloat(document.getElementById('bmi-weight').value);
+            
+            if (height && weight) {
+                const bmi = weight / (height * height);
+                const result = document.getElementById('bmi-result');
+                const value = document.getElementById('bmi-value');
+                const category = document.getElementById('bmi-category');
+                
+                value.textContent = bmi.toFixed(1);
+                
+                if (bmi < 18.5) {
+                    category.textContent = 'Thiếu cân';
+                } else if (bmi < 25) {
+                    category.textContent = 'Bình thường';
+                } else if (bmi < 30) {
+                    category.textContent = 'Thừa cân';
+                } else {
+                    category.textContent = 'Béo phì';
+                }
+                
+                result.classList.remove('hidden');
+            }
+        }
+
+        function calculateBMR() {
+            const gender = document.getElementById('bmr-gender').value;
+            const age = parseFloat(document.getElementById('bmr-age').value);
+            const height = parseFloat(document.getElementById('bmr-height').value);
+            const weight = parseFloat(document.getElementById('bmr-weight').value);
+            
+            if (age && height && weight) {
+                let bmr;
+                if (gender === 'male') {
+                    bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+                } else {
+                    bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+                }
+                
+                document.getElementById('bmr-value').textContent = bmr.toFixed(0);
+                document.getElementById('bmr-result').classList.remove('hidden');
+                document.getElementById('tdee-bmr').value = bmr.toFixed(0);
+            }
+        }
+
+        function calculateTDEE() {
+            const bmr = parseFloat(document.getElementById('tdee-bmr').value);
+            const activity = parseFloat(document.getElementById('tdee-activity').value);
+            
+            if (bmr && activity) {
+                const tdee = bmr * activity;
+                document.getElementById('tdee-value').textContent = tdee.toFixed(0);
+                document.getElementById('tdee-result').classList.remove('hidden');
+            }
+        }
+
+        function calculateIdealWeight() {
+            const gender = document.getElementById('ideal-gender').value;
+            const height = parseFloat(document.getElementById('ideal-height').value);
+            
+            if (height) {
+                const heightInches = height / 2.54;
+                const feet = Math.floor(heightInches / 12);
+                const inches = heightInches % 12;
+                const inchesAbove5Feet = (feet - 5) * 12 + inches;
+                
+                let idealWeight;
+                if (gender === 'male') {
+                    idealWeight = 52 + (1.9 * inchesAbove5Feet);
+                } else {
+                    idealWeight = 49 + (1.7 * inchesAbove5Feet);
+                }
+                
+                document.getElementById('ideal-value').textContent = idealWeight.toFixed(1) + ' kg';
+                document.getElementById('ideal-result').classList.remove('hidden');
+            }
+        }
+
+        function calculateBodyFat() {
+            const gender = document.getElementById('fat-gender').value;
+            const height = parseFloat(document.getElementById('fat-height').value);
+            const neck = parseFloat(document.getElementById('fat-neck').value);
+            const waist = parseFloat(document.getElementById('fat-waist').value);
+            
+            if (height && neck && waist) {
+                let bodyFat;
+                if (gender === 'male') {
+                    bodyFat = 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(height)) - 450;
+                } else {
+                    const hip = parseFloat(document.getElementById('fat-hip').value);
+                    if (hip) {
+                        bodyFat = 495 / (1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.22100 * Math.log10(height)) - 450;
+                    } else {
+                        alert('Vui lòng nhập vòng hông cho nữ');
+                        return;
+                    }
+                }
+                
+                document.getElementById('fat-value').textContent = bodyFat.toFixed(1) + '%';
+                document.getElementById('fat-result').classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

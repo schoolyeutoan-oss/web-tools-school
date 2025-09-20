@@ -1,0 +1,69 @@
+**1. Vai trò:**
+Bạn là một chuyên gia AI thiết kế và phát triển website, có chuyên môn cao về UI/UX (giao diện và trải nghiệm người dùng).
+
+**2. Dự án:**
+Tạo một trang web công cụ tính toán đa chức năng tên là "Schooltools". Mục tiêu của trang web là cung cấp các công cụ tính toán nhanh, chính xác và dễ sử dụng cho học sinh, sinh viên và những người quan tâm đến sức khỏe.
+
+**3. Yêu cầu về Phong cách & Giao diện:**
+* **Tông màu chủ đạo:** Sử dụng màu **xanh lá cây** làm màu nhấn chính (ví dụ: cho các nút bấm, tiêu đề, icon). Các màu phụ là màu trắng cho nền và màu xám đậm/đen cho văn bản để tạo sự tương phản, sạch sẽ và dễ đọc.
+* **Phong cách thiết kế:** Hiện đại, tối giản (minimalist), và chuyên nghiệp. Giao diện phải thân thiện và trực quan.
+* **Hiệu ứng:** Sử dụng các hiệu ứng chuyển động và tương tác mượt mà khi người dùng cuộn trang, di chuột qua các nút hoặc xem kết quả tính toán. Tránh các hiệu ứng quá phức tạp gây rối mắt.
+
+**4. Cấu trúc Website (4 trang):**
+Tạo một website gồm 4 trang chính với thanh điều hướng (navigation bar) rõ ràng:
+
+* **Trang 1: Trang chủ (Home)**
+    * Hiển thị tên website "Schooltools" và một slogan hấp dẫn, ví dụ: "Công cụ thông minh cho cuộc sống mỗi ngày."
+    * Giới thiệu ngắn gọn về 3 nhóm công cụ chính của website.
+    * Thiết kế 3 khối (card) hoặc nút bấm lớn, trực quan, mỗi khối dẫn đến một trang công cụ chuyên biệt.
+
+* **Trang 2: Công cụ Khoa học**
+    * Tiêu đề trang: "Chuyển đổi Đơn vị Khoa học".
+    * Tạo 5 công cụ chuyển đổi riêng biệt trên trang này.
+
+* **Trang 3: Công cụ Sức khỏe**
+    * Tiêu đề trang: "Tính toán Chỉ số Sức khỏe".
+    * Tạo 5 công cụ tính toán sức khỏe riêng biệt trên trang này.
+
+* **Trang 4: Công cụ Giấc ngủ**
+    * Tiêu đề trang: "Tính toán Chu kỳ Giấc ngủ".
+    * Tạo 2 công cụ tính toán riêng biệt trên trang này.
+
+**5. Nội dung và Chức năng chi tiết cho từng trang công cụ:**
+
+* **Trên trang "Công cụ Khoa học", hãy tạo các công cụ sau:**
+    1.  Chuyển đổi Nhiệt độ (°C, °F, K)
+    2.  Chuyển đổi Chiều dài (m, km, feet, miles)
+    3.  Chuyển đổi Khối lượng (kg, g, lbs, oz)
+    4.  Chuyển đổi Tốc độ (km/h, mph, m/s)
+    5.  Chuyển đổi Thể tích (L, mL, gallon)
+
+* **Trên trang "Công cụ Sức khỏe", hãy tạo các công cụ sau và triển khai logic tính toán như hướng dẫn:**
+    1.  **Tính BMI:** Input là chiều cao (cm), cân nặng (kg). Output là chỉ số BMI.
+        * Công thức: BMI = cân nặng (kg) / [chiều cao (m)]^2
+    2.  **Tính BMR (Mifflin-St Jeor):** Input là giới tính, cân nặng (kg), chiều cao (cm), tuổi. Output là lượng calo BMR.
+        * Nam: BMR = 10 * cân nặng + 6.25 * chiều cao - 5 * tuổi + 5
+        * Nữ: BMR = 10 * cân nặng + 6.25 * chiều cao - 5 * tuổi - 161
+    3.  **Tính TDEE:** Input là chỉ số BMR (có thể tự động lấy từ công cụ trên) và mức độ hoạt động (cung cấp 5 lựa chọn: Ít vận động, Vận động nhẹ, Vừa, Nặng, Rất nặng). Output là lượng calo TDEE.
+        * Công thức: TDEE = BMR * Hệ số hoạt động (tương ứng là 1.2, 1.375, 1.55, 1.725, 1.9)
+    4.  **Tính Cân nặng lý tưởng (J.D. Robinson):** Input là giới tính và chiều cao (cm). Output là cân nặng (kg).
+        * Công thức: Chuyển chiều cao về inch (1 inch = 2.54 cm) và feet.
+        * Nam: 52 kg + 1.9 kg cho mỗi inch trên 5 feet.
+        * Nữ: 49 kg + 1.7 kg cho mỗi inch trên 5 feet.
+    5.  **Tính % Mỡ cơ thể (US Navy):** Input là giới tính, chiều cao (cm), vòng cổ (cm), vòng eo (cm). Riêng nữ có thêm vòng hông (cm). Output là % mỡ.
+
+* **Trên trang "Công cụ Giấc ngủ", hãy tạo 2 công cụ sau:**
+    1.  **Tính giờ đi ngủ:** Input là "Giờ bạn muốn thức dậy". Output là 4-5 mốc thời gian lý tưởng để đi ngủ.
+        * Logic: Lấy giờ thức dậy trừ đi 15 phút (thời gian ngủ), sau đó lần lượt trừ đi các chu kỳ 90 phút.
+    2.  **Tính giờ thức dậy:** Input là nút "Tôi đi ngủ bây giờ". Output là 4-5 mốc thời gian lý tưởng để đặt báo thức.
+        * Logic: Lấy giờ hiện tại cộng 15 phút, sau đó lần lượt cộng thêm các chu kỳ 90 phút.
+
+**6. Yêu cầu về Footer (Chân trang):**
+* Thiết kế footer đơn giản, hiển thị ở cuối tất cả các trang.
+* Thêm dòng giới thiệu ý nghĩa: **"Schooltools - Tinh gọn cuộc sống của bạn bằng những con số."**
+* Thêm 3 biểu tượng (icon) mạng xã hội có thể nhấp vào, liên kết chính xác đến các trang cá nhân sau:
+    * **Facebook:** https://www.facebook.com/hai.ut.186
+    * **TikTok:** https://www.tiktok.com/@luonggzkl78
+    * **Instagram:** https://www.instagram.com/schoolday19
+sửa lỗi hiển thị
+sửa lỗi hiển thị

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schooltools - Công cụ Khoa học</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10B981',
+                        secondary: '#374151',
+                        light: '#F9FAFB'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .converter-card {
+            transition: all 0.3s ease;
+        }
+        .converter-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px -5px rgba(16, 185, 129, 0.15);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #10B981;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-white text-secondary font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="text-2xl font-bold text-primary">Schooltools</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link hover:text-primary transition">Trang chủ</a>
+                    <a href="science.html" class="nav-link text-primary font-semibold">Khoa học</a>
+                    <a href="health.html" class="nav-link hover:text-primary transition">Sức khỏe</a>
+                    <a href="sleep.html" class="nav-link hover:text-primary transition">Giấc ngủ</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-primary">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <div class="px-6 py-4 space-y-4">
+                <a href="index.html" class="block hover:text-primary transition">Trang chủ</a>
+                <a href="science.html" class="block text-primary font-semibold">Khoa học</a>
+                <a href="health.html" class="block hover:text-primary transition">Sức khỏe</a>
+                <a href="sleep.html" class="block hover:text-primary transition">Giấc ngủ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-24 pb-12 bg-gradient-to-br from-green-50 to-white">
+        <div class="container mx-auto px-6 text-center" data-aos="fade-up">
+            <h1 class="text-3xl md:text-4xl font-bold text-primary mb-4">Chuyển đổi Đơn vị Khoa học</h1>
+            <p class="text-lg text-gray-600">Công cụ chuyển đổi các đơn vị khoa học phổ biến một cách nhanh chóng và chính xác</p>
+        </div>
+    </section>
+
+    <!-- Temperature Converter -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="converter-card bg-light rounded-xl p-6 shadow-md" data-aos="fade-up">
+                <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i data-feather="thermometer" class="mr-2"></i>
+                    Chuyển đổi Nhiệt độ
+                </h3>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Celsius (°C)</label>
+                        <input type="number" id="celsius" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="0">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Fahrenheit (°F)</label>
+                        <input type="number" id="fahrenheit" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="32">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Kelvin (K)</label>
+                        <input type="number" id="kelvin" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="273.15">
+                    </div>
+                </div>
+                <button onclick="convertTemperature()" class="mt-4 bg-primary text-white px-6 py-2 rounded-lg hover:bg-green-600 transition">
+                    Chuyển đổi
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Length Converter -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="converter-card bg-light rounded-xl p-6 shadow-md" data-aos="fade-up">
+                <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i data-feather="ruler" class="mr-2"></i>
+                    Chuyển đổi Chiều dài
+                </h3>
+                <div class="grid md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Meters (m)</label>
+                        <input type="number" id="meters" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="0">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Kilometers (km)</label>
+                        <input type="number" id="kilometers" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="0">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Feet (ft)</label>
+                        <input type="number" id="feet" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="0">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Miles (mi)</label>
+                        <input type="number" id="miles" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="0">
+                    </div>
+                </div>
+                <button onclick="convertLength()" class="mt-4 bg-primary text-white px-6 py-2 rounded-lg hover:bg-green-600 transition">
+                    Chuyển đổi
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mass Converter -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="converter-card bg-light rounded-xl p-6 shadow-md" data-aos="fade-up">
+                <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i data-feather="scale" class="mr-2"></i>
+                    Chuyển đổi Khối lượng
+                </h3>
+                <div class="grid md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Kilograms (kg)</label>
+                        <input type="number" id="kilograms" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="0">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Grams (g)</label>
+                        <input type="number" id="grams" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="0">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Pounds (lbs)</label>
+                        <input type="number" id="pounds" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="0">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Ounces (oz)</label>
+                        <input type="number" id="ounces" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="0">
+                    </div>
+                </div>
+                <button onclick="convertMass()" class="mt-4 bg-primary text-white px-6 py-2 rounded-lg hover:bg-green-600 transition">
+                    Chuyển đổi
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Speed Converter -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="converter-card bg-light rounded-xl p-6 shadow-md" data-aos="fade-up">
+                <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i data-feather="wind" class="mr-2"></i>
+                    Chuyển đổi Tốc độ
+                </h3>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">km/h</label>
+                        <input type="number" id="kmh" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="0">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">mph</label>
+                        <input type="number" id="mph" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="0">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">m/s</label>
+                        <input type="number" id="ms" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="0">
+                    </div>
+                </div>
+                <button onclick="convertSpeed()" class="mt-4 bg-primary text-white px-6 py-2 rounded-lg hover:bg-green-600 transition">
+                    Chuyển đổi
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Volume Converter -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="converter-card bg-light rounded-xl p-6 shadow-md" data-aos="fade-up">
+                <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
+                    <i data-feather="droplet" class="mr-2"></i>
+                    Chuyển đổi Thể tích
+                </h3>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Liters (L)</label>
+                        <input type="number" id="liters" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="0">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Milliliters (mL)</label>
+                        <input type="number" id="milliliters" class="w-full p-3 border border-gray-极速体育 300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="0">
+                    </div>
+                    <div>
+                        <label class="block text极速体育-sm font-medium text-gray-700 mb-2">Gallons (gal)</label>
+                        <input type="number" id="gallons" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="0">
+                    </div>
+                </div>
+                <button onclick="convertVolume()" class="mt-4 bg-primary text-white px-6 py-2 rounded-lg hover:bg-green-600 transition">
+                    Chuyển đổi
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 py-8 mt-16">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <p class="text-primary font-semibold mb-4">Schooltools - Tinh gọn cuộc sống của bạn bằng những con số.</p>
+                <div class="flex justify-center space-x-6 mb-4">
+                    <a href="https://www.facebook.com/hai.ut.186" target="_blank" class="text-gray-600 hover:text-primary transition">
+                        <i data-feather="facebook"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@luonggzkl78" target="_blank" class="text-gray-600 hover:text-primary transition">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="https://www.instagram.com/schoolday19" target="_blank" class="text-gray-600 hover:text-primary transition">
+                        <i data-feather="instagram"></i>
+                    </a>
+                </div>
+                <p class="text-sm text-gray-500">© 2025 Schooltools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+        
+        feather.replace();
+        
+        // Mobile menu toggle
+        document.getElementById('menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Conversion functions
+        function convertTemperature() {
+            const celsius = parseFloat(document.getElementById('celsius').value);
+            const fahrenheit = parseFloat(document.getElementById('fahrenheit').value);
+            const kelvin = parseFloat(document.getElementById('kelvin').value);
+            
+            if (!isNaN(celsius)) {
+                document.getElementById('fahrenheit').value = (celsius * 9/5 + 32).toFixed(2);
+                document.getElementById('kelvin').value = (celsius + 273.15).toFixed(2);
+            } else if (!isNaN(fahrenheit)) {
+                document.getElementById('celsius').value = ((fahrenheit - 32) * 5/9).toFixed(2);
+                document.getElementById('kelvin').value = ((fahrenheit - 32) * 5/9 + 273.15).toFixed(2);
+            } else if (!isNaN(kelvin)) {
+                document.getElementById('celsius').value = (kelvin - 273.15).toFixed(2);
+                document.getElementById('fahrenheit').value = ((kelvin - 273.15) * 9/5 + 32).toFixed(2);
+            }
+        }
+
+        function convertLength() {
+            const meters = parseFloat(document.getElementById('meters').value);
+            const kilometers = parseFloat(document.getElementById('kilometers').value);
+            const feet = parseFloat(document.getElementById('feet').value);
+            const miles = parseFloat(document.getElementById('miles').value);
+            
+            if (!isNaN(meters)) {
+                document.getElementById('kilometers').value = (meters / 1000).toFixed(4);
+                document.getElementById('feet').value = (meters * 3.28084).toFixed(2);
+                document.getElementById('miles').value = (meters * 0.000621371).toFixed(6);
+            } else if (!isNaN(kilometers)) {
+                document.getElementById('meters').value = (kilometers * 1000).toFixed(2);
+                document.getElementById('feet').value = (kilometers * 3280.84).toFixed(2);
+                document.getElementById('miles').value = (kilometers * 0.621371).toFixed(4);
+            } else if (!isNaN(feet)) {
+                document.getElementById('meters').value = (feet / 3.28084).toFixed(2);
+                document.getElementById('kilometers').value = (feet / 3280.84).toFixed(6);
+                document.getElementById('miles').value = (feet / 5280).toFixed(6);
+            } else if (!isNaN(miles)) {
+                document.getElementById('meters').value = (miles * 1609.34).toFixed(2);
+                document.getElementById('kilometers').value = (miles * 1.60934).toFixed(4);
+                document.getElementById('feet').value = (miles * 5280).toFixed(2);
+            }
+        }
+
+        function convertMass() {
+            const kilograms = parseFloat(document.getElementById('kilograms').value);
+            const grams = parseFloat(document.getElementById('grams').value);
+            const pounds = parseFloat(document.getElementById('pounds').value);
+            const ounces = parseFloat(document.getElementById('ounces').value);
+            
+            if (!isNaN(kilograms)) {
+                document.getElementById('grams').value = (kilograms * 1000).toFixed(2);
+                document.getElementById('pounds').value = (kilograms * 2.20462).toFixed(2);
+                document.getElementById('ounces').value = (kilograms * 35.274).toFixed(2);
+            } else if (!isNaN(grams)) {
+                document.getElementById('kilograms').value = (grams / 1000).toFixed(4);
+                document.getElementById('pounds').value = (grams * 0.00220462).toFixed(4);
+                document.getElementById('ounces').value = (grams * 0.035274).toFixed(4);
+            } else if (!isNaN(pounds)) {
+                document.getElementById('kilograms').value = (pounds / 2.20462).toFixed(2);
+                document.getElementById('grams').value = (pounds * 453.592).toFixed(2);
+                document.getElementById('ounces').value = (pounds * 16).toFixed(2);
+            } else if (!isNaN(ounces)) {
+                document.getElementById('kilograms').value = (ounces / 35.274).toFixed(4);
+                document.getElementById('grams').value = (ounces * 28.3495).toFixed(2);
+                document.getElementById('pounds').value = (ounces / 16).toFixed(4);
+            }
+        }
+
+        function convertSpeed() {
+            const kmh = parseFloat(document.getElementById('kmh').value);
+            const mph = parseFloat(document.getElementById('mph').value);
+            const ms = parseFloat(document.getElementById('ms').value);
+            
+            if (!isNaN(kmh)) {
+                document.getElementById('mph').value = (kmh * 0.621371).toFixed(2);
+                document.getElementById('ms').value = (kmh * 0.277778).toFixed(2);
+            } else if (!isNaN(mph)) {
+                document.getElementById('kmh').value = (mph * 1.60934).toFixed(2);
+                document.getElementById('ms').value = (mph * 0.44704).toFixed(2);
+            } else if (!isNaN(ms)) {
+                document.getElementById('kmh').value = (ms * 3.6).toFixed(2);
+                document.getElementById('mph').value = (ms * 2.23694).toFixed(2);
+            }
+        }
+
+        function convertVolume() {
+            const liters = parseFloat(document.getElementById('liters').value);
+            const milliliters = parseFloat(document.getElementById('milliliters').value);
+            const gallons = parseFloat(document.getElementById('gallons').value);
+            
+            if (!isNaN(liters)) {
+                document.getElementById('milliliters').value = (liters * 1000).toFixed(2);
+                document.getElementById('gallons').value = (liters * 0.264172).toFixed(4);
+            } else if (!isNaN(milliliters)) {
+                document.getElementById('liters').value = (milliliters / 1000).toFixed(4);
+                document.getElementById('gallons').value = (milliliters * 0.000264172).toFixed(6);
+            } else if (!isNaN(gallons)) {
+                document.getElementById('liters').value = (gallons * 3.78541).toFixed(2);
+                document.getElementById('milliliters').value = (gallons * 3785.41).toFixed(2);
+            }
+        }
+    </script>
+</body>
+</html>
